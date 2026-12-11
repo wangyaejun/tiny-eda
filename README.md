@@ -19,6 +19,29 @@ at small scale, so every algorithm is readable, tested, and explained.
 - Every day = one small feature + tests + a written explanation in [`docs/LEARNING_LOG.md`](docs/LEARNING_LOG.md).
 - Progress is tracked in [`ROADMAP.md`](ROADMAP.md).
 
+## How it's built: human + AI agent
+This project is developed together with an AI coding agent ([Claude Code](https://claude.com/claude-code)),
+and that is part of the experiment:
+
+- The agent follows the rules in [`CLAUDE.md`](CLAUDE.md): one small, tested task per day, opened as a pull request.
+- I review every change and write down what I learned in [`docs/LEARNING_LOG.md`](docs/LEARNING_LOG.md)
+  before merging. Correctness is enforced by tests and formal equivalence checking, not trust.
+- Experiment results are recorded with tool versions so they can be reproduced later.
+
+## Baseline (Day 1)
+ABC `resyn2` on selected [EPFL benchmarks](https://github.com/lsils/benchmarks)
+(AIG nodes = area proxy, levels = delay proxy; all results pass `cec` equivalence checking).
+
+| Circuit | AND nodes before → after | Levels before → after |
+|---|---|---|
+| adder | 1020 → 1019 | 255 → 255 |
+| multiplier | 27062 → 24556 | 274 → 262 |
+| sin | 5416 → 5039 | 225 → 177 |
+| router | 257 → 177 | 54 → 19 |
+| cavlc | 693 → 662 | 16 → 16 |
+
+<sub>ABC commit `ff1075f`, EPFL benchmarks commit `82d8cc6`.</sub>
+
 ## Status
 | Stage | Status |
 |---|---|
